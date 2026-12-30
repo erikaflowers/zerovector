@@ -20,7 +20,7 @@ For anyone — human or AI — about to work in this codebase. Read it after VEC
 | Frontend | React 19 + Vite 7 |
 | Routing | React Router DOM 7 |
 | Styling | Modular CSS partials under `src/styles/`, CSS custom properties, domain-scoped prefixes |
-| Fonts | Proxima Nova (self-hosted via `shared/fonts.css`), Space Grotesk, Inter, JetBrains Mono |
+| Fonts | Figtree (self-hosted via `shared/fonts.css`), Space Grotesk, Inter, JetBrains Mono |
 | State | React Context (UserContext) |
 | Backend | Two Netlify functions for Stripe (`create-checkout`, `stripe-webhook`). Everything else is a static SPA talking to Supabase under RLS. |
 | Auth + data | Supabase (Google OAuth) + registration tables under RLS. Gates registration and `/my` only. Database shared with Open Vector. See ARCHITECTURE.md → Registration data model. |
@@ -35,7 +35,7 @@ For anyone — human or AI — about to work in this codebase. Read it after VEC
 
 - **The CSS lives in scoped systems under `src/styles/`.** Three design systems — `zv/` (manifesto), `inv/` (Investiture), `zh/` (Zero Hack) — each with its own modular partials and a thin `index.css` cascade-order `@import` index. Cross-system primitives (`:root` tokens, global reset, scroll-reveal utility, font-face declarations) live in `src/styles/shared/`. Every partial is under 500 lines. Add new rules to the matching partial — if no partial fits, create one and add it to the system's `index.css` in the correct cascade position.
 
-- **The design language is Orbital Brutalism.** Inspired by MoMA and the Stendig Calendar — pure black and white, no softness, no gradients, no rounded corners (except the Start pill). Neon accents (pink, green, orange) for punctuation. Proxima Nova bold for display, sharp 4px offset shadows, hard borders. The old dark-console gen-1 aesthetic is gone.
+- **The design language is Orbital Brutalism.** Inspired by MoMA and the Stendig Calendar — pure black and white, no softness, no gradients, no rounded corners (except the Start pill). Neon accents (pink, green, orange) for punctuation. Figtree bold for display, sharp 4px offset shadows, hard borders. The old dark-console gen-1 aesthetic is gone.
 
 - **Two routing patterns coexist.** Manifesto pages use `SiteLayout` (most routes). Standalone pages — `/investiture`, `/investiture/skills`, `/investiture/changelog`, `/zerohack`, `/zerohack/background` — bypass `SiteLayout` and use `useBodyTheme` + `useFonts` hooks to manage their own theming. Know which pattern your page follows.
 
