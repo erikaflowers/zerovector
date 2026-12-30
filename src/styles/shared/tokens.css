@@ -40,7 +40,7 @@
   --text-muted: rgba(255, 255, 255, 0.4);
 
   /* Typography */
-  --font-display: 'Proxima Nova', -apple-system, sans-serif;
+  --font-display: 'Figtree', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   /* --font-mono aliased to body for now — visual-redo direction.
    * Was: 'JetBrains Mono', 'Fira Code', monospace */

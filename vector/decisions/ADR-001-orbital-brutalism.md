@@ -31,3 +31,7 @@ Adopt Orbital Brutalism: pure black and white, zero border-radius, hard-edge off
 - **Dark-mode-first with neon** (the previous design): Too generic. Every dev tool looks like this.
 - **Swiss/Helvetica minimalism**: Clean but personality-free. Doesn't convey the manifesto's conviction.
 - **Magazine editorial**: Would work for the content but too conventional for a site about breaking conventions.
+
+## Amendment, 2026-12-30
+
+The display face is now Figtree (SIL Open Font License), self-hosted as WOFF2. It replaces Proxima Nova, which has been removed from the repo.
