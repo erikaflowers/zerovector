@@ -58,7 +58,7 @@ Zero Vector is not just a philosophy. It is an active frontier — part producti
 - **React 19** + **Vite 7** SPA
 - **React Router 7** for client-side routing
 - **Modular CSS** with custom properties — three scoped design systems under `src/styles/{zv,inv,zh}/`, shared primitives in `src/styles/shared/`
-- **Proxima Nova** self-hosted via `@font-face` for the Orbital Brutalism display type
+- **Figtree** self-hosted via `@font-face` for the Orbital Brutalism display type
 - **Supabase** Google OAuth — decorative only; nothing is gated
 - **Netlify** hosting with auto-deploy on push to `main`
 
@@ -74,7 +74,7 @@ The foundation is pure black and white. No gradients, no soft shadows, no border
 
 Neon accents — pink (`#ff00fb`), green (`#00ff80`), orange (`#ffaa00`) — exist as punctuation, not decoration. They mark actions, highlight state changes, and draw the eye to exactly one thing at a time. They are never used for backgrounds larger than a single card or label. They earn their presence.
 
-Typography is Proxima Nova at 700 weight for display, Inter for body. Subtitles use Courier in neon orange — a deliberate anachronism that signals "this is a system talking to you." All text is sentence case. Nothing is uppercase. Letter-spacing is tight or zero, never loose.
+Typography is Figtree at 700 weight for display, Inter for body. Subtitles use Courier in neon orange — a deliberate anachronism that signals "this is a system talking to you." All text is sentence case. Nothing is uppercase. Letter-spacing is tight or zero, never loose.
 
 Interactions are immediate and mechanical. Hover states flip, white becomes black, black becomes neon. Transitions are 150ms with a cubic-bezier ease-out. Cards lift with `translateY(-6px)` on a spring curve. Nothing fades in gently. Nothing bounces. The system responds like a switch, not a spring.
 

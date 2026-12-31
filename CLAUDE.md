@@ -20,10 +20,10 @@ For anyone — human or AI — about to work in this codebase. Read it after VEC
 | Frontend | React 19 + Vite 7 |
 | Routing | React Router DOM 7 |
 | Styling | Modular CSS partials under `src/styles/`, CSS custom properties, domain-scoped prefixes |
-| Fonts | Proxima Nova (self-hosted via `shared/fonts.css`), Space Grotesk, Inter, JetBrains Mono |
+| Fonts | Figtree (self-hosted via `shared/fonts.css`), Space Grotesk, Inter, JetBrains Mono |
 | State | React Context (UserContext) |
-| Backend | None — purely a static SPA. No serverless functions. |
-| Auth | Supabase (Google OAuth) — decorative only; nothing is gated. |
+| Backend | Two Netlify functions for Stripe (`create-checkout`, `stripe-webhook`). Everything else is a static SPA talking to Supabase under RLS. |
+| Auth + data | Supabase (Google OAuth) + registration tables under RLS. Gates registration and `/my` only. Database shared with Open Vector. See ARCHITECTURE.md → Registration data model. |
 | Newsletter | Kestris subscribe proxy → Buttondown (tagged) |
 | Deployment | Netlify (auto-deploy on push) |
 
@@ -35,11 +35,11 @@ For anyone — human or AI — about to work in this codebase. Read it after VEC
 
 - **The CSS lives in scoped systems under `src/styles/`.** Three design systems — `zv/` (manifesto), `inv/` (Investiture), `zh/` (Zero Hack) — each with its own modular partials and a thin `index.css` cascade-order `@import` index. Cross-system primitives (`:root` tokens, global reset, scroll-reveal utility, font-face declarations) live in `src/styles/shared/`. Every partial is under 500 lines. Add new rules to the matching partial — if no partial fits, create one and add it to the system's `index.css` in the correct cascade position.
 
-- **The design language is Orbital Brutalism.** Inspired by MoMA and the Stendig Calendar — pure black and white, no softness, no gradients, no rounded corners (except the Start pill). Neon accents (pink, green, orange) for punctuation. Proxima Nova bold for display, sharp 4px offset shadows, hard borders. The old dark-console gen-1 aesthetic is gone.
+- **The design language is Orbital Brutalism.** Inspired by MoMA and the Stendig Calendar — pure black and white, no softness, no gradients, no rounded corners (except the Start pill). Neon accents (pink, green, orange) for punctuation. Figtree bold for display, sharp 4px offset shadows, hard borders. The old dark-console gen-1 aesthetic is gone.
 
 - **Two routing patterns coexist.** Manifesto pages use `SiteLayout` (most routes). Standalone pages — `/investiture`, `/investiture/skills`, `/investiture/changelog`, `/zerohack`, `/zerohack/background` — bypass `SiteLayout` and use `useBodyTheme` + `useFonts` hooks to manage their own theming. Know which pattern your page follows.
 
-- **No serverless functions exist.** `netlify/functions/` is empty. The Ask, Quiz, and Join features were retired and their backends were deleted. If you need a backend, add a function and document it in ARCHITECTURE.md.
+- **Two serverless functions, both for payments.** `netlify/functions/create-checkout.js` and `stripe-webhook.js` (helpers in `lib/auth.js`). They are the only code that writes `charges` or moves a registration to paid/refunded, using the service role. Don't add browser write paths for money. The old Ask, Quiz, and Join backends are retired. Any new function gets documented in ARCHITECTURE.md → Backend.
 
 - **Sister sites live on subdomains:**
   - `open.zerovector.design` — Open Vector learning platform (separate repo)
@@ -48,9 +48,13 @@ For anyone — human or AI — about to work in this codebase. Read it after VEC
   - `terminus.zerovector.design` — Terminus terminal
   - This repo links out to them. It does not contain them.
 
-- **Dev server:** `npm run dev` (Vite, port 5174). There are no Netlify functions to proxy, so plain Vite is sufficient.
+- **Dev server:** `npm run dev` (Vite, port 5174) for everything except payments. To exercise checkout locally, run `netlify dev` + `stripe listen` (recipe in `vector/playbooks/launch-an-offering.md` → Testing payments); plain Vite has no functions.
 
 - **Homepage hero uses a random video background.** Five `.mov` files in `public/video/bg-*.mov` are randomly selected on each page load. The video is full-bleed with a tunable white overlay (`--hero-video-overlay` on `.zv-manifesto`).
+
+- **Picking up registration or payments?** Start with `vector/catchup/registration-and-payments.md`: current state, how it works, where everything lives, open items.
+
+- **Selling something? Follow the playbook.** Classes, cohorts, 1:1 and workshops are `offerings` rows plus a content file plus `<PreRegister>`. Step by step: `vector/playbooks/launch-an-offering.md`. Why it's built this way: `vector/decisions/ADR-002-registration-platform.md`. Migrations go through the linked Supabase CLI (`supabase db push`), never hand-edited in the dashboard.
 
 - **Per-page Substack essay cards.** `PageHero` maps each route to a relevant Substack article via a lookup object keyed by pathname. To add a new essay, edit the `ESSAYS` object in `src/components/PageHero.jsx`.
 
