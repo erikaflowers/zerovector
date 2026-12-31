@@ -8,7 +8,7 @@ The foundation is pure black and white. No gradients, no soft shadows, no border
 
 Neon accents — pink (`#ff00fb`), green (`#00ff80`), orange (`#ffaa00`) — exist as punctuation, not decoration. They mark actions, highlight state changes, and draw the eye to exactly one thing at a time. They are never used for backgrounds larger than a single card or label. They earn their presence.
 
-Typography is Proxima Nova at 700 weight for display, Inter for body. Subtitles use Courier in neon orange — a deliberate anachronism that signals "this is a system talking to you." All text is sentence case. Nothing is uppercase. Letter-spacing is tight or zero, never loose.
+Typography is Figtree at 700 weight for display, Inter for body. Subtitles use Courier in neon orange — a deliberate anachronism that signals "this is a system talking to you." All text is sentence case. Nothing is uppercase. Letter-spacing is tight or zero, never loose.
 
 Interactions are immediate and mechanical. Hover states flip: white becomes black, black becomes neon. Transitions are 150ms with a cubic-bezier ease-out. Cards lift with `translateY(-6px)` on a spring curve. Nothing fades in gently. Nothing bounces. The system responds like a switch, not a spring.
 
@@ -18,7 +18,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Pure black and white foundation — no gray backgrounds, no soft neutrals
 - Zero border-radius on all containers, cards, buttons, and inputs — hard edges only
 - Neon accents as punctuation: pink (`#ff00fb`), green (`#00ff80`), orange (`#ffaa00`)
-- Proxima Nova 700 for display, Inter for body, Courier for system subtitles
+- Figtree 700 for display, Inter for body, Courier for system subtitles
 - 4px offset box-shadows (`4px 4px 0 #000`) for elevation — never soft shadows
 - Hover states are binary flips: white→black, text→neon. No partial opacity, no gentle fades.
 - 150ms transitions with `cubic-bezier(0.16, 1, 0.3, 1)` ease-out — snappy, mechanical
@@ -61,7 +61,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 ## 3. Typography Rules
 
 ### Font Family
-- **Primary**: Proxima Nova, with fallback: -apple-system, sans-serif. Self-hosted from `/fonts/proxima-nova/` as OTF. 10 weights available (300–900). Used for all display type.
+- **Primary**: Figtree, with fallback: -apple-system, sans-serif. Self-hosted from `/fonts/figtree/` as two variable WOFF2 files (roman and italic, 300–900), under the SIL Open Font License. Used for all display type.
 - **Monospace**: Courier, Courier New, monospace — the "system voice" for subtitles. Deliberate anachronism.
 - **Body**: Inter, with fallback: -apple-system, BlinkMacSystemFont, sans-serif
 
@@ -69,17 +69,17 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 
 | Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
 |------|------|------|--------|-------------|----------------|-------|
-| Hero Title | Proxima Nova | clamp(4rem, 12vw, 10rem) | 700 | 0.95 | -0.04em | Enormous, room-filling. The single most important text on any page. |
-| Section Title | Proxima Nova | clamp(1.75rem, 4vw, 2.75rem) | 700 | 1.1 | -0.03em | Black on white sections, neon-green on black sections. |
+| Hero Title | Figtree | clamp(4rem, 12vw, 10rem) | 700 | 0.95 | -0.04em | Enormous, room-filling. The single most important text on any page. |
+| Section Title | Figtree | clamp(1.75rem, 4vw, 2.75rem) | 700 | 1.1 | -0.03em | Black on white sections, neon-green on black sections. |
 | Subtitle | Courier | clamp(0.85rem, 1.5vw, 1.05rem) | 700 | 1.5 | normal | Neon orange. The system's voice. Always follows a title. |
-| Callout | Proxima Nova | clamp(1.25rem, 3vw, 1.75rem) | 700 | 1.3 | normal | Neon orange. Pull-quote emphasis. |
-| Eyebrow | Proxima Nova | 0.8rem | 700 | 1.3 | 0 | Neon pink (before) or neon green (after). Card category labels. |
+| Callout | Figtree | clamp(1.25rem, 3vw, 1.75rem) | 700 | 1.3 | normal | Neon orange. Pull-quote emphasis. |
+| Eyebrow | Figtree | 0.8rem | 700 | 1.3 | 0 | Neon pink (before) or neon green (after). Card category labels. |
 | Body | Inter | 1rem (16px) | 400 | 1.7 | normal | Max-width 720px. The readable column. |
-| Card Title | Proxima Nova | 1rem | 600 | 1.3 | normal | Resource cards, nav items. |
+| Card Title | Figtree | 1rem | 600 | 1.3 | normal | Resource cards, nav items. |
 | Card Description | Inter | 0.85rem | 400 | 1.5 | normal | Supporting text in cards. #333 on white. |
-| Nav Item | Proxima Nova | 1rem | 700 | 1.2 | -0.01em | White box, black text. Flips on hover. |
-| Button | Proxima Nova | 1rem | 700 | 1.2 | normal | CTAs. Same treatment as nav items. |
-| Card Type | Proxima Nova | 0.8rem | 700 | 1.3 | 0 | Neon orange. Resource card category labels. |
+| Nav Item | Figtree | 1rem | 700 | 1.2 | -0.01em | White box, black text. Flips on hover. |
+| Button | Figtree | 1rem | 700 | 1.2 | normal | CTAs. Same treatment as nav items. |
+| Card Type | Figtree | 0.8rem | 700 | 1.3 | 0 | Neon orange. Resource card category labels. |
 
 ### Principles
 - **Sentence case everywhere**: Nothing is uppercase. No `text-transform: uppercase`. No ALL CAPS headings. Sentence case signals confidence without shouting.
@@ -98,7 +98,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Padding: 14px 28px
 - Radius: 0
 - Border: 2px solid `#000000`
-- Font: 1rem Proxima Nova weight 700
+- Font: 1rem Figtree weight 700
 - Hover: background `#000`, text `#fff`
 - Use: Primary page actions ("Start here", "Read more")
 
@@ -108,7 +108,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Padding: 14px 28px
 - Radius: 0
 - Border: 2px solid `#ffffff`
-- Font: 1rem Proxima Nova weight 700
+- Font: 1rem Figtree weight 700
 - Hover: background `#fff`, text `#000`
 - Use: Actions in inverted (black) sections
 
@@ -118,7 +118,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Padding: 14px 28px
 - Radius: 0
 - Border: 2px solid `#ff00fb`
-- Font: 1rem Proxima Nova weight 700
+- Font: 1rem Figtree weight 700
 - Hover: background `#ff00fb`, text `#fff`
 - Use: Secondary actions, accent emphasis
 
@@ -128,7 +128,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Padding: 0.4em 1.4em
 - Radius: 40px (the only rounded element in the system)
 - Border: none
-- Font: 1rem Proxima Nova weight 700
+- Font: 1rem Figtree weight 700
 - Hover: background `#000`, text `#00ff80`
 - Use: Primary navigation CTA. The single exception to the no-border-radius rule.
 
@@ -140,8 +140,8 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Radius: 0
 - Padding: 18px 20px
 - Hover: `translateY(-2px)` with ease-out
-- Type label: 0.8rem Proxima Nova 700, neon orange
-- Title: 1rem Proxima Nova 600, `#000`
+- Type label: 0.8rem Figtree 700, neon orange
+- Title: 1rem Figtree 600, `#000`
 - Description: 0.85rem Inter, `#333`
 
 **Pipeline Card (with offset shadow)**
@@ -155,7 +155,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 
 **Desktop Nav**
 - Position: absolute over hero, transparent background, no border
-- Each item: white box, Proxima Nova 700, black text, tight padding (0.4em 0.85em)
+- Each item: white box, Figtree 700, black text, tight padding (0.4em 0.85em)
 - Hover: background flips to `#000`, text flips to neon pink (`#ff00fb`)
 - Dropdown: white card, 1px solid `#000` border, `4px 4px 0 #000` offset shadow, left-aligned to trigger
 - Sign-in: neon pink background, white text. Hover: black background, neon green text.
@@ -170,7 +170,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Border: 1px solid `#000000`
 - Radius: 0
 - Shadow: `4px 4px 0 #000`
-- Items: Proxima Nova 700, 0.95rem, `#000` text
+- Items: Figtree 700, 0.95rem, `#000` text
 - Item hover: background `#000`, text neon pink
 
 ## 5. Layout Principles
@@ -219,7 +219,7 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Use sentence case for all text — never uppercase, never title case
 - Use 150ms transitions with `cubic-bezier(0.16, 1, 0.3, 1)` — snappy, mechanical
 - Use `translateY(-2px)` to `(-6px)` for card hover lifts
-- Use Proxima Nova 700 for all display type — bold is the only display weight
+- Use Figtree 700 for all display type — bold is the only display weight
 
 ### Don't
 - Don't use border-radius on cards, buttons, inputs, or containers — the system is hard-edged
@@ -277,18 +277,18 @@ The philosophy behind the aesthetic: a site about eliminating the gap between in
 - Focus ring: Neon Orange (`#ffaa00`)
 
 ### Example Component Prompts
-- "Create a CTA button: white background, 2px solid black border, 0 radius, 14px 28px padding, Proxima Nova 700 at 1rem, black text. Hover: background flips to black, text flips to white. No transition longer than 150ms."
-- "Create a resource card: #fafafa background, 0 radius, 18px 20px padding. Type label in 0.8rem Proxima Nova 700, neon orange (#ffaa00). Title in 1rem Proxima Nova 600, black. Description in 0.85rem Inter, #333. Hover: translateY(-2px) with cubic-bezier(0.16, 1, 0.3, 1)."
-- "Create a dropdown panel: white background, 1px solid black border, 0 radius, box-shadow 4px 4px 0 #000. Items in Proxima Nova 700, 0.95rem, black. Item hover: background #000, text neon pink (#ff00fb)."
-- "Create a section with black background: #000 background, white text. Section title in Proxima Nova 700, neon green (#00ff80). Subtitle in Courier 700, neon orange (#ffaa00). Body in Inter 1rem, #ccc, line-height 1.7."
-- "Create a nav bar: transparent background overlaying a hero, no border. Each item is a white rectangle with Proxima Nova 700, black text, 0.4em 0.85em padding, 0 radius. Hover: background #000, text neon pink. Desktop: absolute position. Mobile: fixed, hamburger toggle."
+- "Create a CTA button: white background, 2px solid black border, 0 radius, 14px 28px padding, Figtree 700 at 1rem, black text. Hover: background flips to black, text flips to white. No transition longer than 150ms."
+- "Create a resource card: #fafafa background, 0 radius, 18px 20px padding. Type label in 0.8rem Figtree 700, neon orange (#ffaa00). Title in 1rem Figtree 600, black. Description in 0.85rem Inter, #333. Hover: translateY(-2px) with cubic-bezier(0.16, 1, 0.3, 1)."
+- "Create a dropdown panel: white background, 1px solid black border, 0 radius, box-shadow 4px 4px 0 #000. Items in Figtree 700, 0.95rem, black. Item hover: background #000, text neon pink (#ff00fb)."
+- "Create a section with black background: #000 background, white text. Section title in Figtree 700, neon green (#00ff80). Subtitle in Courier 700, neon orange (#ffaa00). Body in Inter 1rem, #ccc, line-height 1.7."
+- "Create a nav bar: transparent background overlaying a hero, no border. Each item is a white rectangle with Figtree 700, black text, 0.4em 0.85em padding, 0 radius. Hover: background #000, text neon pink. Desktop: absolute position. Mobile: fixed, hamburger toggle."
 
 ### Iteration Guide
 1. Backgrounds are `#fff` or `#000` — never gray, never off-white, never tinted
 2. All border-radius is `0` — the only exception is the Start pill (40px radius)
 3. Offset shadow is `4px 4px 0 #000` — never blurred, never soft, never ambient
 4. Neon accents: pink for action, green for positive/titles-on-black, orange for system voice
-5. Display type is always Proxima Nova 700 with tight letter-spacing
+5. Display type is always Figtree 700 with tight letter-spacing
 6. Subtitles are always Courier 700 in neon orange
 7. Body text is Inter 400 at 1rem, max-width 720px, line-height 1.7
 8. Hover states are binary flips — white→black, text→neon. No partial states, no opacity tricks
